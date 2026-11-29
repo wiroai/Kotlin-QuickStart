@@ -65,7 +65,7 @@ class WiroDiscoveryParseTest {
 
     @Test
     fun `model keeps the dynamicprice JSON string from the Tool List response`() {
-        val tiers = """[{"inputs":{},"price":0.09,"priceMethod":"cpr"}]"""
+        val tiers = """[{"inputs":{},"price":0.09,"priceMethod":"per-run"}]"""
 
         val model =
             WiroModel.parse(
@@ -80,7 +80,7 @@ class WiroDiscoveryParseTest {
         val tiers =
             WiroValue.fromJsonElement(
                 Json.parseToJsonElement(
-                    """[{ "inputs": {}, "price": 0.039, "priceMethod": "cpo" }]""",
+                    """[{ "inputs": {}, "price": 0.039, "priceMethod": "per-output-file" }]""",
                 ),
             )
 
@@ -88,7 +88,7 @@ class WiroDiscoveryParseTest {
         val text = schema.model.dynamicPrice.orEmpty()
 
         assertEquals(
-            """[{"inputs":{},"price":0.039,"priceMethod":"cpo"}]""",
+            """[{"inputs":{},"price":0.039,"priceMethod":"per-output-file"}]""",
             text,
         )
         assertEquals(
