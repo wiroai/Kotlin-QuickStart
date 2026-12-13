@@ -63,22 +63,24 @@ public class WiroFlux2ProRequest private constructor(
     }
 }
 
-/** Typed request for `openai/gpt-image-2`. */
-public class WiroGptImage2Request private constructor(
+/** Typed request for `openai/gpt-image-2-6-sunburst`. */
+public class WiroGptImage26SunburstRequest private constructor(
     public val prompt: String,
-    public val resolution: WiroGptImage2Resolution,
-    public val ratio: WiroGptImage2Ratio,
-    public val quality: WiroGptImage2Quality,
+    public val resolution: WiroGptImage26SunburstResolution,
+    public val ratio: WiroGptImage26SunburstRatio,
+    public val quality: WiroGptImage26SunburstQuality,
     public val samples: Int,
     public val inputImages: List<WiroFileInput>?,
     public val inputImageMasks: List<WiroFileInput>?,
-    public val background: WiroGptImage2Background?,
-    public val outputFormat: WiroGptImage2OutputFormat?,
+    public val inputImageMarkups: List<WiroFileInput>?,
+    public val complexity: WiroGptImage26SunburstComplexity?,
+    public val background: WiroGptImage26SunburstBackground?,
+    public val outputFormat: WiroGptImage26SunburstOutputFormat?,
     public val outputCompression: Int?,
-    public val moderation: WiroGptImage2Moderation?,
+    public val moderation: WiroGptImage26SunburstModeration?,
 ) : WiroModelRequest {
     override val model: WiroModelId =
-        WiroRequestValidation.model("openai", "gpt-image-2")
+        WiroRequestValidation.model("openai", "gpt-image-2-6-sunburst")
 
     override fun parameters(): WiroJson {
         val json = LinkedHashMap<String, WiroValue>()
@@ -90,6 +92,12 @@ public class WiroGptImage2Request private constructor(
         WiroRequestEncoding.files(inputImages)?.let { json["inputImage"] = it }
         WiroRequestEncoding.files(inputImageMasks)?.let {
             json["inputImageMask"] = it
+        }
+        WiroRequestEncoding.files(inputImageMarkups)?.let {
+            json["inputImageMarkup"] = it
+        }
+        complexity?.let {
+            json["complexity"] = WiroValue.StringValue(it.apiValue)
         }
         background?.let {
             json["background"] = WiroValue.StringValue(it.apiValue)
@@ -110,17 +118,19 @@ public class WiroGptImage2Request private constructor(
         @Throws(WiroValidationException::class)
         public operator fun invoke(
             prompt: String,
-            resolution: WiroGptImage2Resolution,
-            ratio: WiroGptImage2Ratio,
-            quality: WiroGptImage2Quality,
+            resolution: WiroGptImage26SunburstResolution,
+            ratio: WiroGptImage26SunburstRatio,
+            quality: WiroGptImage26SunburstQuality,
             samples: Int,
             inputImages: List<WiroFileInput>? = null,
             inputImageMasks: List<WiroFileInput>? = null,
-            background: WiroGptImage2Background? = null,
-            outputFormat: WiroGptImage2OutputFormat? = null,
+            inputImageMarkups: List<WiroFileInput>? = null,
+            complexity: WiroGptImage26SunburstComplexity? = null,
+            background: WiroGptImage26SunburstBackground? = null,
+            outputFormat: WiroGptImage26SunburstOutputFormat? = null,
             outputCompression: Int? = null,
-            moderation: WiroGptImage2Moderation? = null,
-        ): WiroGptImage2Request {
+            moderation: WiroGptImage26SunburstModeration? = null,
+        ): WiroGptImage26SunburstRequest {
             WiroRequestValidation.requireNonEmpty(prompt, "prompt")
             WiroRequestValidation.requireMaxLength(prompt, 32_000, "prompt")
             WiroRequestValidation.requireRange(samples, 1, 10, "samples")
@@ -130,7 +140,7 @@ public class WiroGptImage2Request private constructor(
                 100,
                 "outputCompression",
             )
-            return WiroGptImage2Request(
+            return WiroGptImage26SunburstRequest(
                 prompt,
                 resolution,
                 ratio,
@@ -138,6 +148,8 @@ public class WiroGptImage2Request private constructor(
                 samples,
                 inputImages,
                 inputImageMasks,
+                inputImageMarkups,
+                complexity,
                 background,
                 outputFormat,
                 outputCompression,

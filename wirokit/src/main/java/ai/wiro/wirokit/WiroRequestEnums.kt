@@ -7,7 +7,7 @@ public enum class WiroFlux2ProOutputFormat(
     PNG("png"),
 }
 
-public enum class WiroGptImage2Resolution(
+public enum class WiroGptImage26SunburstResolution(
     public val apiValue: String,
 ) {
     R1K("1k"),
@@ -15,7 +15,7 @@ public enum class WiroGptImage2Resolution(
     R4K("4k"),
 }
 
-public enum class WiroGptImage2Ratio(
+public enum class WiroGptImage26SunburstRatio(
     public val apiValue: String,
 ) {
     SQUARE("1:1"),
@@ -27,7 +27,17 @@ public enum class WiroGptImage2Ratio(
     PORTRAIT_9X16("9:16"),
 }
 
-public enum class WiroGptImage2Quality(
+public enum class WiroGptImage26SunburstQuality(
+    public val apiValue: String,
+) {
+    LOW("low"),
+    MEDIUM("medium"),
+    HIGH("high"),
+    XHIGH("xhigh"),
+    MAX("max"),
+}
+
+public enum class WiroGptImage26SunburstComplexity(
     public val apiValue: String,
 ) {
     LOW("low"),
@@ -35,14 +45,15 @@ public enum class WiroGptImage2Quality(
     HIGH("high"),
 }
 
-public enum class WiroGptImage2Background(
+public enum class WiroGptImage26SunburstBackground(
     public val apiValue: String,
 ) {
     AUTO("auto"),
+    TRANSPARENT("transparent"),
     OPAQUE("opaque"),
 }
 
-public enum class WiroGptImage2OutputFormat(
+public enum class WiroGptImage26SunburstOutputFormat(
     public val apiValue: String,
 ) {
     PNG("png"),
@@ -50,7 +61,7 @@ public enum class WiroGptImage2OutputFormat(
     WEBP("webp"),
 }
 
-public enum class WiroGptImage2Moderation(
+public enum class WiroGptImage26SunburstModeration(
     public val apiValue: String,
 ) {
     AUTO("auto"),
@@ -205,22 +216,6 @@ public enum class WiroVeo31Resolution(
     R720P("720p"),
     R1080P("1080p"),
     R4K("4k"),
-}
-
-public enum class WiroSora2ProResolution(
-    public val apiValue: String,
-) {
-    R720P("720p"),
-    R1024P("1024p"),
-    R1080P("1080p"),
-}
-
-public enum class WiroSora2ProRatio(
-    public val apiValue: String,
-) {
-    LANDSCAPE_16X9("16:9"),
-    PORTRAIT_9X16("9:16"),
-    AUTO("auto"),
 }
 
 public enum class WiroHailuo23FastResolution(

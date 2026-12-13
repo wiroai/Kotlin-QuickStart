@@ -14,6 +14,7 @@ import java.net.URI
 
 private val sampleFile = WiroFileInput.Url(URI("https://example.com/in.png"))
 private val maskFile = WiroFileInput.Url(URI("https://example.com/mask.png"))
+private val markupFile = WiroFileInput.Url(URI("https://example.com/markup.png"))
 
 private fun encodeParameters(json: WiroJson): JsonObject = JsonObject(
     json.mapValues { (_, value) -> value.toJsonElement() },
@@ -97,19 +98,21 @@ class WiroRequestGoldenTest {
             ),
         )
         assertGolden(
-            "gpt_image_2",
-            Wiro.gptImage2(
+            "gpt_image_2_6_sunburst",
+            Wiro.gptImage26Sunburst(
                 prompt = "A mug",
-                resolution = WiroGptImage2Resolution.R1K,
-                ratio = WiroGptImage2Ratio.SQUARE,
-                quality = WiroGptImage2Quality.LOW,
+                resolution = WiroGptImage26SunburstResolution.R1K,
+                ratio = WiroGptImage26SunburstRatio.SQUARE,
+                quality = WiroGptImage26SunburstQuality.XHIGH,
                 samples = 2,
                 inputImages = listOf(sampleFile),
                 inputImageMasks = listOf(maskFile),
-                background = WiroGptImage2Background.OPAQUE,
-                outputFormat = WiroGptImage2OutputFormat.WEBP,
+                inputImageMarkups = listOf(markupFile),
+                complexity = WiroGptImage26SunburstComplexity.MEDIUM,
+                background = WiroGptImage26SunburstBackground.TRANSPARENT,
+                outputFormat = WiroGptImage26SunburstOutputFormat.WEBP,
                 outputCompression = 80,
-                moderation = WiroGptImage2Moderation.LOW,
+                moderation = WiroGptImage26SunburstModeration.LOW,
             ),
         )
         assertGolden(
@@ -190,16 +193,6 @@ class WiroRequestGoldenTest {
             ),
         )
         assertGolden(
-            "sora2_pro",
-            Wiro.sora2Pro(
-                prompt = "city",
-                seconds = 8,
-                inputImages = listOf(sampleFile),
-                resolution = WiroSora2ProResolution.R1080P,
-                ratio = WiroSora2ProRatio.LANDSCAPE_16X9,
-            ),
-        )
-        assertGolden(
             "hailuo_23_fast",
             Wiro.hailuo23Fast(
                 inputImage = sampleFile,
@@ -273,13 +266,13 @@ class WiroRequestValidationTest {
     }
 
     @Test
-    fun `gptImage2 rejects invalid samples`() {
+    fun `gptImage26Sunburst rejects invalid samples`() {
         assertThrows(WiroValidationException::class.java) {
-            Wiro.gptImage2(
+            Wiro.gptImage26Sunburst(
                 prompt = "A mug",
-                resolution = WiroGptImage2Resolution.R1K,
-                ratio = WiroGptImage2Ratio.SQUARE,
-                quality = WiroGptImage2Quality.LOW,
+                resolution = WiroGptImage26SunburstResolution.R1K,
+                ratio = WiroGptImage26SunburstRatio.SQUARE,
+                quality = WiroGptImage26SunburstQuality.LOW,
                 samples = 11,
             )
         }
@@ -396,10 +389,7 @@ class WiroRequestValidationTest {
     }
 
     @Test
-    fun `sora and veo and seedance and grok reject bad durations`() {
-        assertThrows(WiroValidationException::class.java) {
-            Wiro.sora2Pro(prompt = "city", seconds = 7)
-        }
+    fun `veo and seedance and grok reject bad durations`() {
         assertThrows(WiroValidationException::class.java) {
             Wiro.veo31(durationSeconds = 5)
         }

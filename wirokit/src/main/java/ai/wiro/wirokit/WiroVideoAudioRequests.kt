@@ -312,55 +312,6 @@ public class WiroVeo31Request private constructor(
     }
 }
 
-/** Typed request for `openai/sora-2-pro`. */
-public class WiroSora2ProRequest private constructor(
-    public val prompt: String,
-    public val seconds: Int,
-    public val inputImages: List<WiroFileInput>?,
-    public val resolution: WiroSora2ProResolution?,
-    public val ratio: WiroSora2ProRatio?,
-) : WiroModelRequest {
-    override val model: WiroModelId =
-        WiroRequestValidation.model("openai", "sora-2-pro")
-
-    override fun parameters(): WiroJson {
-        val json = LinkedHashMap<String, WiroValue>()
-        json["prompt"] = WiroValue.StringValue(prompt)
-        json["seconds"] = WiroRequestEncoding.stringInt(seconds)
-        WiroRequestEncoding.files(inputImages)?.let { json["inputImage"] = it }
-        resolution?.let {
-            json["resolution"] = WiroValue.StringValue(it.apiValue)
-        }
-        ratio?.let { json["ratio"] = WiroValue.StringValue(it.apiValue) }
-        return json
-    }
-
-    public companion object {
-        @Throws(WiroValidationException::class)
-        public operator fun invoke(
-            prompt: String,
-            seconds: Int,
-            inputImages: List<WiroFileInput>? = null,
-            resolution: WiroSora2ProResolution? = null,
-            ratio: WiroSora2ProRatio? = null,
-        ): WiroSora2ProRequest {
-            WiroRequestValidation.requireNonEmpty(prompt, "prompt")
-            WiroRequestValidation.requireOneOf(
-                seconds,
-                listOf(4, 8, 12, 16, 20),
-                "seconds",
-            )
-            return WiroSora2ProRequest(
-                prompt,
-                seconds,
-                inputImages,
-                resolution,
-                ratio,
-            )
-        }
-    }
-}
-
 /** Typed request for `minimax/hailuo-2-3-fast`. */
 public class WiroHailuo23FastRequest private constructor(
     public val inputImages: List<WiroFileInput>,

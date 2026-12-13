@@ -47,21 +47,23 @@ public object Wiro {
         outputFormat = outputFormat,
     )
 
-    /** Generates or edits images with `openai/gpt-image-2`. */
+    /** Generates or edits images with `openai/gpt-image-2-6-sunburst`. */
     @Throws(WiroValidationException::class)
-    public fun gptImage2(
+    public fun gptImage26Sunburst(
         prompt: String,
-        resolution: WiroGptImage2Resolution,
-        ratio: WiroGptImage2Ratio,
-        quality: WiroGptImage2Quality,
+        resolution: WiroGptImage26SunburstResolution,
+        ratio: WiroGptImage26SunburstRatio,
+        quality: WiroGptImage26SunburstQuality,
         samples: Int,
         inputImages: List<WiroFileInput>? = null,
         inputImageMasks: List<WiroFileInput>? = null,
-        background: WiroGptImage2Background? = null,
-        outputFormat: WiroGptImage2OutputFormat? = null,
+        inputImageMarkups: List<WiroFileInput>? = null,
+        complexity: WiroGptImage26SunburstComplexity? = null,
+        background: WiroGptImage26SunburstBackground? = null,
+        outputFormat: WiroGptImage26SunburstOutputFormat? = null,
         outputCompression: Int? = null,
-        moderation: WiroGptImage2Moderation? = null,
-    ): WiroGptImage2Request = WiroGptImage2Request(
+        moderation: WiroGptImage26SunburstModeration? = null,
+    ): WiroGptImage26SunburstRequest = WiroGptImage26SunburstRequest(
         prompt = prompt,
         resolution = resolution,
         ratio = ratio,
@@ -69,6 +71,8 @@ public object Wiro {
         samples = samples,
         inputImages = inputImages,
         inputImageMasks = inputImageMasks,
+        inputImageMarkups = inputImageMarkups,
+        complexity = complexity,
         background = background,
         outputFormat = outputFormat,
         outputCompression = outputCompression,
@@ -221,22 +225,6 @@ public object Wiro {
         resolution = resolution,
         negativePrompt = negativePrompt,
         seed = seed,
-    )
-
-    /** Generates video with `openai/sora-2-pro`. */
-    @Throws(WiroValidationException::class)
-    public fun sora2Pro(
-        prompt: String,
-        seconds: Int,
-        inputImages: List<WiroFileInput>? = null,
-        resolution: WiroSora2ProResolution? = null,
-        ratio: WiroSora2ProRatio? = null,
-    ): WiroSora2ProRequest = WiroSora2ProRequest(
-        prompt = prompt,
-        seconds = seconds,
-        inputImages = inputImages,
-        resolution = resolution,
-        ratio = ratio,
     )
 
     /** Generates video with `minimax/hailuo-2-3-fast`. */

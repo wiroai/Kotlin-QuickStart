@@ -143,7 +143,7 @@ class WiroUploadTest {
         val client = testClient(transport)
 
         client.runModel(
-            modelId = WiroModelId("openai", "gpt-image-2"),
+            modelId = WiroModelId("openai", "gpt-image-2-6-sunburst"),
             parameters =
             mapOf(
                 "payload" to
@@ -214,7 +214,7 @@ class WiroUploadTest {
         val error =
             runCatching {
                 client.runModel(
-                    modelId = WiroModelId("openai", "gpt-image-2"),
+                    modelId = WiroModelId("openai", "gpt-image-2-6-sunburst"),
                     parameters =
                     mapOf(
                         "image" to
@@ -309,7 +309,7 @@ class WiroUploadTest {
         val thrown =
             runCatching {
                 client.runModel(
-                    modelId = WiroModelId("openai", "gpt-image-2"),
+                    modelId = WiroModelId("openai", "gpt-image-2-6-sunburst"),
                     parameters =
                     mapOf(
                         "image" to
@@ -340,7 +340,7 @@ class WiroUploadTest {
         val client = testClient(transport)
 
         client.runModel(
-            modelId = WiroModelId("openai", "gpt-image-2"),
+            modelId = WiroModelId("openai", "gpt-image-2-6-sunburst"),
             parameters =
             mapOf(
                 "prompt" to WiroValue.StringValue("lake"),

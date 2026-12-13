@@ -2,8 +2,8 @@ public final class ai/wiro/wirokit/Wiro {
 	public static final field INSTANCE Lai/wiro/wirokit/Wiro;
 	public final fun flux2Pro (Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Lai/wiro/wirokit/WiroFlux2ProOutputFormat;)Lai/wiro/wirokit/WiroFlux2ProRequest;
 	public static synthetic fun flux2Pro$default (Lai/wiro/wirokit/Wiro;Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Lai/wiro/wirokit/WiroFlux2ProOutputFormat;ILjava/lang/Object;)Lai/wiro/wirokit/WiroFlux2ProRequest;
-	public final fun gptImage2 (Ljava/lang/String;Lai/wiro/wirokit/WiroGptImage2Resolution;Lai/wiro/wirokit/WiroGptImage2Ratio;Lai/wiro/wirokit/WiroGptImage2Quality;ILjava/util/List;Ljava/util/List;Lai/wiro/wirokit/WiroGptImage2Background;Lai/wiro/wirokit/WiroGptImage2OutputFormat;Ljava/lang/Integer;Lai/wiro/wirokit/WiroGptImage2Moderation;)Lai/wiro/wirokit/WiroGptImage2Request;
-	public static synthetic fun gptImage2$default (Lai/wiro/wirokit/Wiro;Ljava/lang/String;Lai/wiro/wirokit/WiroGptImage2Resolution;Lai/wiro/wirokit/WiroGptImage2Ratio;Lai/wiro/wirokit/WiroGptImage2Quality;ILjava/util/List;Ljava/util/List;Lai/wiro/wirokit/WiroGptImage2Background;Lai/wiro/wirokit/WiroGptImage2OutputFormat;Ljava/lang/Integer;Lai/wiro/wirokit/WiroGptImage2Moderation;ILjava/lang/Object;)Lai/wiro/wirokit/WiroGptImage2Request;
+	public final fun gptImage26Sunburst (Ljava/lang/String;Lai/wiro/wirokit/WiroGptImage26SunburstResolution;Lai/wiro/wirokit/WiroGptImage26SunburstRatio;Lai/wiro/wirokit/WiroGptImage26SunburstQuality;ILjava/util/List;Ljava/util/List;Ljava/util/List;Lai/wiro/wirokit/WiroGptImage26SunburstComplexity;Lai/wiro/wirokit/WiroGptImage26SunburstBackground;Lai/wiro/wirokit/WiroGptImage26SunburstOutputFormat;Ljava/lang/Integer;Lai/wiro/wirokit/WiroGptImage26SunburstModeration;)Lai/wiro/wirokit/WiroGptImage26SunburstRequest;
+	public static synthetic fun gptImage26Sunburst$default (Lai/wiro/wirokit/Wiro;Ljava/lang/String;Lai/wiro/wirokit/WiroGptImage26SunburstResolution;Lai/wiro/wirokit/WiroGptImage26SunburstRatio;Lai/wiro/wirokit/WiroGptImage26SunburstQuality;ILjava/util/List;Ljava/util/List;Ljava/util/List;Lai/wiro/wirokit/WiroGptImage26SunburstComplexity;Lai/wiro/wirokit/WiroGptImage26SunburstBackground;Lai/wiro/wirokit/WiroGptImage26SunburstOutputFormat;Ljava/lang/Integer;Lai/wiro/wirokit/WiroGptImage26SunburstModeration;ILjava/lang/Object;)Lai/wiro/wirokit/WiroGptImage26SunburstRequest;
 	public final fun grokImagineImage (Ljava/lang/String;ILai/wiro/wirokit/WiroGrokImagineImageResolution;Ljava/util/List;Lai/wiro/wirokit/WiroGrokImagineImageRatio;)Lai/wiro/wirokit/WiroGrokImagineImageRequest;
 	public static synthetic fun grokImagineImage$default (Lai/wiro/wirokit/Wiro;Ljava/lang/String;ILai/wiro/wirokit/WiroGrokImagineImageResolution;Ljava/util/List;Lai/wiro/wirokit/WiroGrokImagineImageRatio;ILjava/lang/Object;)Lai/wiro/wirokit/WiroGrokImagineImageRequest;
 	public final fun grokImagineVideo (Ljava/lang/String;ILai/wiro/wirokit/WiroGrokImagineVideoRatio;Lai/wiro/wirokit/WiroGrokImagineVideoResolution;Ljava/util/List;)Lai/wiro/wirokit/WiroGrokImagineVideoRequest;
@@ -23,8 +23,6 @@ public final class ai/wiro/wirokit/Wiro {
 	public static synthetic fun seedance20$default (Lai/wiro/wirokit/Wiro;Lai/wiro/wirokit/WiroSeedance20Resolution;Lai/wiro/wirokit/WiroSeedance20Ratio;IZLjava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Integer;ILjava/lang/Object;)Lai/wiro/wirokit/WiroSeedance20Request;
 	public final fun seedreamV4 (Ljava/lang/String;Lai/wiro/wirokit/WiroSeedreamV4Size;IZLjava/util/List;)Lai/wiro/wirokit/WiroSeedreamV4Request;
 	public static synthetic fun seedreamV4$default (Lai/wiro/wirokit/Wiro;Ljava/lang/String;Lai/wiro/wirokit/WiroSeedreamV4Size;IZLjava/util/List;ILjava/lang/Object;)Lai/wiro/wirokit/WiroSeedreamV4Request;
-	public final fun sora2Pro (Ljava/lang/String;ILjava/util/List;Lai/wiro/wirokit/WiroSora2ProResolution;Lai/wiro/wirokit/WiroSora2ProRatio;)Lai/wiro/wirokit/WiroSora2ProRequest;
-	public static synthetic fun sora2Pro$default (Lai/wiro/wirokit/Wiro;Ljava/lang/String;ILjava/util/List;Lai/wiro/wirokit/WiroSora2ProResolution;Lai/wiro/wirokit/WiroSora2ProRatio;ILjava/lang/Object;)Lai/wiro/wirokit/WiroSora2ProRequest;
 	public final fun veo31 (ILjava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lai/wiro/wirokit/WiroVeo31Ratio;Lai/wiro/wirokit/WiroVeo31Resolution;Ljava/lang/String;Ljava/lang/Integer;)Lai/wiro/wirokit/WiroVeo31Request;
 	public static synthetic fun veo31$default (Lai/wiro/wirokit/Wiro;ILjava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lai/wiro/wirokit/WiroVeo31Ratio;Lai/wiro/wirokit/WiroVeo31Resolution;Ljava/lang/String;Ljava/lang/Integer;ILjava/lang/Object;)Lai/wiro/wirokit/WiroVeo31Request;
 }
@@ -241,89 +239,104 @@ public final class ai/wiro/wirokit/WiroFlux2ProRequest$Companion {
 	public static synthetic fun invoke$default (Lai/wiro/wirokit/WiroFlux2ProRequest$Companion;Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Lai/wiro/wirokit/WiroFlux2ProOutputFormat;ILjava/lang/Object;)Lai/wiro/wirokit/WiroFlux2ProRequest;
 }
 
-public final class ai/wiro/wirokit/WiroGptImage2Background : java/lang/Enum {
-	public static final field AUTO Lai/wiro/wirokit/WiroGptImage2Background;
-	public static final field OPAQUE Lai/wiro/wirokit/WiroGptImage2Background;
+public final class ai/wiro/wirokit/WiroGptImage26SunburstBackground : java/lang/Enum {
+	public static final field AUTO Lai/wiro/wirokit/WiroGptImage26SunburstBackground;
+	public static final field OPAQUE Lai/wiro/wirokit/WiroGptImage26SunburstBackground;
+	public static final field TRANSPARENT Lai/wiro/wirokit/WiroGptImage26SunburstBackground;
 	public final fun getApiValue ()Ljava/lang/String;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lai/wiro/wirokit/WiroGptImage2Background;
-	public static fun values ()[Lai/wiro/wirokit/WiroGptImage2Background;
+	public static fun valueOf (Ljava/lang/String;)Lai/wiro/wirokit/WiroGptImage26SunburstBackground;
+	public static fun values ()[Lai/wiro/wirokit/WiroGptImage26SunburstBackground;
 }
 
-public final class ai/wiro/wirokit/WiroGptImage2Moderation : java/lang/Enum {
-	public static final field AUTO Lai/wiro/wirokit/WiroGptImage2Moderation;
-	public static final field LOW Lai/wiro/wirokit/WiroGptImage2Moderation;
+public final class ai/wiro/wirokit/WiroGptImage26SunburstComplexity : java/lang/Enum {
+	public static final field HIGH Lai/wiro/wirokit/WiroGptImage26SunburstComplexity;
+	public static final field LOW Lai/wiro/wirokit/WiroGptImage26SunburstComplexity;
+	public static final field MEDIUM Lai/wiro/wirokit/WiroGptImage26SunburstComplexity;
 	public final fun getApiValue ()Ljava/lang/String;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lai/wiro/wirokit/WiroGptImage2Moderation;
-	public static fun values ()[Lai/wiro/wirokit/WiroGptImage2Moderation;
+	public static fun valueOf (Ljava/lang/String;)Lai/wiro/wirokit/WiroGptImage26SunburstComplexity;
+	public static fun values ()[Lai/wiro/wirokit/WiroGptImage26SunburstComplexity;
 }
 
-public final class ai/wiro/wirokit/WiroGptImage2OutputFormat : java/lang/Enum {
-	public static final field JPEG Lai/wiro/wirokit/WiroGptImage2OutputFormat;
-	public static final field PNG Lai/wiro/wirokit/WiroGptImage2OutputFormat;
-	public static final field WEBP Lai/wiro/wirokit/WiroGptImage2OutputFormat;
+public final class ai/wiro/wirokit/WiroGptImage26SunburstModeration : java/lang/Enum {
+	public static final field AUTO Lai/wiro/wirokit/WiroGptImage26SunburstModeration;
+	public static final field LOW Lai/wiro/wirokit/WiroGptImage26SunburstModeration;
 	public final fun getApiValue ()Ljava/lang/String;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lai/wiro/wirokit/WiroGptImage2OutputFormat;
-	public static fun values ()[Lai/wiro/wirokit/WiroGptImage2OutputFormat;
+	public static fun valueOf (Ljava/lang/String;)Lai/wiro/wirokit/WiroGptImage26SunburstModeration;
+	public static fun values ()[Lai/wiro/wirokit/WiroGptImage26SunburstModeration;
 }
 
-public final class ai/wiro/wirokit/WiroGptImage2Quality : java/lang/Enum {
-	public static final field HIGH Lai/wiro/wirokit/WiroGptImage2Quality;
-	public static final field LOW Lai/wiro/wirokit/WiroGptImage2Quality;
-	public static final field MEDIUM Lai/wiro/wirokit/WiroGptImage2Quality;
+public final class ai/wiro/wirokit/WiroGptImage26SunburstOutputFormat : java/lang/Enum {
+	public static final field JPEG Lai/wiro/wirokit/WiroGptImage26SunburstOutputFormat;
+	public static final field PNG Lai/wiro/wirokit/WiroGptImage26SunburstOutputFormat;
+	public static final field WEBP Lai/wiro/wirokit/WiroGptImage26SunburstOutputFormat;
 	public final fun getApiValue ()Ljava/lang/String;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lai/wiro/wirokit/WiroGptImage2Quality;
-	public static fun values ()[Lai/wiro/wirokit/WiroGptImage2Quality;
+	public static fun valueOf (Ljava/lang/String;)Lai/wiro/wirokit/WiroGptImage26SunburstOutputFormat;
+	public static fun values ()[Lai/wiro/wirokit/WiroGptImage26SunburstOutputFormat;
 }
 
-public final class ai/wiro/wirokit/WiroGptImage2Ratio : java/lang/Enum {
-	public static final field LANDSCAPE_16X9 Lai/wiro/wirokit/WiroGptImage2Ratio;
-	public static final field LANDSCAPE_3X2 Lai/wiro/wirokit/WiroGptImage2Ratio;
-	public static final field PORTRAIT_2X3 Lai/wiro/wirokit/WiroGptImage2Ratio;
-	public static final field PORTRAIT_3X4 Lai/wiro/wirokit/WiroGptImage2Ratio;
-	public static final field PORTRAIT_9X16 Lai/wiro/wirokit/WiroGptImage2Ratio;
-	public static final field SQUARE Lai/wiro/wirokit/WiroGptImage2Ratio;
-	public static final field STANDARD_4X3 Lai/wiro/wirokit/WiroGptImage2Ratio;
+public final class ai/wiro/wirokit/WiroGptImage26SunburstQuality : java/lang/Enum {
+	public static final field HIGH Lai/wiro/wirokit/WiroGptImage26SunburstQuality;
+	public static final field LOW Lai/wiro/wirokit/WiroGptImage26SunburstQuality;
+	public static final field MAX Lai/wiro/wirokit/WiroGptImage26SunburstQuality;
+	public static final field MEDIUM Lai/wiro/wirokit/WiroGptImage26SunburstQuality;
+	public static final field XHIGH Lai/wiro/wirokit/WiroGptImage26SunburstQuality;
 	public final fun getApiValue ()Ljava/lang/String;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lai/wiro/wirokit/WiroGptImage2Ratio;
-	public static fun values ()[Lai/wiro/wirokit/WiroGptImage2Ratio;
+	public static fun valueOf (Ljava/lang/String;)Lai/wiro/wirokit/WiroGptImage26SunburstQuality;
+	public static fun values ()[Lai/wiro/wirokit/WiroGptImage26SunburstQuality;
 }
 
-public final class ai/wiro/wirokit/WiroGptImage2Request : ai/wiro/wirokit/WiroModelRequest {
-	public static final field Companion Lai/wiro/wirokit/WiroGptImage2Request$Companion;
-	public synthetic fun <init> (Ljava/lang/String;Lai/wiro/wirokit/WiroGptImage2Resolution;Lai/wiro/wirokit/WiroGptImage2Ratio;Lai/wiro/wirokit/WiroGptImage2Quality;ILjava/util/List;Ljava/util/List;Lai/wiro/wirokit/WiroGptImage2Background;Lai/wiro/wirokit/WiroGptImage2OutputFormat;Ljava/lang/Integer;Lai/wiro/wirokit/WiroGptImage2Moderation;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun getBackground ()Lai/wiro/wirokit/WiroGptImage2Background;
+public final class ai/wiro/wirokit/WiroGptImage26SunburstRatio : java/lang/Enum {
+	public static final field LANDSCAPE_16X9 Lai/wiro/wirokit/WiroGptImage26SunburstRatio;
+	public static final field LANDSCAPE_3X2 Lai/wiro/wirokit/WiroGptImage26SunburstRatio;
+	public static final field PORTRAIT_2X3 Lai/wiro/wirokit/WiroGptImage26SunburstRatio;
+	public static final field PORTRAIT_3X4 Lai/wiro/wirokit/WiroGptImage26SunburstRatio;
+	public static final field PORTRAIT_9X16 Lai/wiro/wirokit/WiroGptImage26SunburstRatio;
+	public static final field SQUARE Lai/wiro/wirokit/WiroGptImage26SunburstRatio;
+	public static final field STANDARD_4X3 Lai/wiro/wirokit/WiroGptImage26SunburstRatio;
+	public final fun getApiValue ()Ljava/lang/String;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lai/wiro/wirokit/WiroGptImage26SunburstRatio;
+	public static fun values ()[Lai/wiro/wirokit/WiroGptImage26SunburstRatio;
+}
+
+public final class ai/wiro/wirokit/WiroGptImage26SunburstRequest : ai/wiro/wirokit/WiroModelRequest {
+	public static final field Companion Lai/wiro/wirokit/WiroGptImage26SunburstRequest$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lai/wiro/wirokit/WiroGptImage26SunburstResolution;Lai/wiro/wirokit/WiroGptImage26SunburstRatio;Lai/wiro/wirokit/WiroGptImage26SunburstQuality;ILjava/util/List;Ljava/util/List;Ljava/util/List;Lai/wiro/wirokit/WiroGptImage26SunburstComplexity;Lai/wiro/wirokit/WiroGptImage26SunburstBackground;Lai/wiro/wirokit/WiroGptImage26SunburstOutputFormat;Ljava/lang/Integer;Lai/wiro/wirokit/WiroGptImage26SunburstModeration;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBackground ()Lai/wiro/wirokit/WiroGptImage26SunburstBackground;
+	public final fun getComplexity ()Lai/wiro/wirokit/WiroGptImage26SunburstComplexity;
+	public final fun getInputImageMarkups ()Ljava/util/List;
 	public final fun getInputImageMasks ()Ljava/util/List;
 	public final fun getInputImages ()Ljava/util/List;
 	public fun getModel ()Lai/wiro/wirokit/WiroModelId;
-	public final fun getModeration ()Lai/wiro/wirokit/WiroGptImage2Moderation;
+	public final fun getModeration ()Lai/wiro/wirokit/WiroGptImage26SunburstModeration;
 	public final fun getOutputCompression ()Ljava/lang/Integer;
-	public final fun getOutputFormat ()Lai/wiro/wirokit/WiroGptImage2OutputFormat;
+	public final fun getOutputFormat ()Lai/wiro/wirokit/WiroGptImage26SunburstOutputFormat;
 	public final fun getPrompt ()Ljava/lang/String;
-	public final fun getQuality ()Lai/wiro/wirokit/WiroGptImage2Quality;
-	public final fun getRatio ()Lai/wiro/wirokit/WiroGptImage2Ratio;
-	public final fun getResolution ()Lai/wiro/wirokit/WiroGptImage2Resolution;
+	public final fun getQuality ()Lai/wiro/wirokit/WiroGptImage26SunburstQuality;
+	public final fun getRatio ()Lai/wiro/wirokit/WiroGptImage26SunburstRatio;
+	public final fun getResolution ()Lai/wiro/wirokit/WiroGptImage26SunburstResolution;
 	public final fun getSamples ()I
 	public fun parameters ()Ljava/util/Map;
 }
 
-public final class ai/wiro/wirokit/WiroGptImage2Request$Companion {
-	public final fun invoke (Ljava/lang/String;Lai/wiro/wirokit/WiroGptImage2Resolution;Lai/wiro/wirokit/WiroGptImage2Ratio;Lai/wiro/wirokit/WiroGptImage2Quality;ILjava/util/List;Ljava/util/List;Lai/wiro/wirokit/WiroGptImage2Background;Lai/wiro/wirokit/WiroGptImage2OutputFormat;Ljava/lang/Integer;Lai/wiro/wirokit/WiroGptImage2Moderation;)Lai/wiro/wirokit/WiroGptImage2Request;
-	public static synthetic fun invoke$default (Lai/wiro/wirokit/WiroGptImage2Request$Companion;Ljava/lang/String;Lai/wiro/wirokit/WiroGptImage2Resolution;Lai/wiro/wirokit/WiroGptImage2Ratio;Lai/wiro/wirokit/WiroGptImage2Quality;ILjava/util/List;Ljava/util/List;Lai/wiro/wirokit/WiroGptImage2Background;Lai/wiro/wirokit/WiroGptImage2OutputFormat;Ljava/lang/Integer;Lai/wiro/wirokit/WiroGptImage2Moderation;ILjava/lang/Object;)Lai/wiro/wirokit/WiroGptImage2Request;
+public final class ai/wiro/wirokit/WiroGptImage26SunburstRequest$Companion {
+	public final fun invoke (Ljava/lang/String;Lai/wiro/wirokit/WiroGptImage26SunburstResolution;Lai/wiro/wirokit/WiroGptImage26SunburstRatio;Lai/wiro/wirokit/WiroGptImage26SunburstQuality;ILjava/util/List;Ljava/util/List;Ljava/util/List;Lai/wiro/wirokit/WiroGptImage26SunburstComplexity;Lai/wiro/wirokit/WiroGptImage26SunburstBackground;Lai/wiro/wirokit/WiroGptImage26SunburstOutputFormat;Ljava/lang/Integer;Lai/wiro/wirokit/WiroGptImage26SunburstModeration;)Lai/wiro/wirokit/WiroGptImage26SunburstRequest;
+	public static synthetic fun invoke$default (Lai/wiro/wirokit/WiroGptImage26SunburstRequest$Companion;Ljava/lang/String;Lai/wiro/wirokit/WiroGptImage26SunburstResolution;Lai/wiro/wirokit/WiroGptImage26SunburstRatio;Lai/wiro/wirokit/WiroGptImage26SunburstQuality;ILjava/util/List;Ljava/util/List;Ljava/util/List;Lai/wiro/wirokit/WiroGptImage26SunburstComplexity;Lai/wiro/wirokit/WiroGptImage26SunburstBackground;Lai/wiro/wirokit/WiroGptImage26SunburstOutputFormat;Ljava/lang/Integer;Lai/wiro/wirokit/WiroGptImage26SunburstModeration;ILjava/lang/Object;)Lai/wiro/wirokit/WiroGptImage26SunburstRequest;
 }
 
-public final class ai/wiro/wirokit/WiroGptImage2Resolution : java/lang/Enum {
-	public static final field R1K Lai/wiro/wirokit/WiroGptImage2Resolution;
-	public static final field R2K Lai/wiro/wirokit/WiroGptImage2Resolution;
-	public static final field R4K Lai/wiro/wirokit/WiroGptImage2Resolution;
+public final class ai/wiro/wirokit/WiroGptImage26SunburstResolution : java/lang/Enum {
+	public static final field R1K Lai/wiro/wirokit/WiroGptImage26SunburstResolution;
+	public static final field R2K Lai/wiro/wirokit/WiroGptImage26SunburstResolution;
+	public static final field R4K Lai/wiro/wirokit/WiroGptImage26SunburstResolution;
 	public final fun getApiValue ()Ljava/lang/String;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lai/wiro/wirokit/WiroGptImage2Resolution;
-	public static fun values ()[Lai/wiro/wirokit/WiroGptImage2Resolution;
+	public static fun valueOf (Ljava/lang/String;)Lai/wiro/wirokit/WiroGptImage26SunburstResolution;
+	public static fun values ()[Lai/wiro/wirokit/WiroGptImage26SunburstResolution;
 }
 
 public final class ai/wiro/wirokit/WiroGrokImagineImageRatio : java/lang/Enum {
@@ -1088,43 +1101,6 @@ public final class ai/wiro/wirokit/WiroSocketPayload$Progress : ai/wiro/wirokit/
 public final class ai/wiro/wirokit/WiroSocketPayload$Unknown : ai/wiro/wirokit/WiroSocketPayload {
 	public fun <init> (Lai/wiro/wirokit/WiroValue;)V
 	public final fun getValue ()Lai/wiro/wirokit/WiroValue;
-}
-
-public final class ai/wiro/wirokit/WiroSora2ProRatio : java/lang/Enum {
-	public static final field AUTO Lai/wiro/wirokit/WiroSora2ProRatio;
-	public static final field LANDSCAPE_16X9 Lai/wiro/wirokit/WiroSora2ProRatio;
-	public static final field PORTRAIT_9X16 Lai/wiro/wirokit/WiroSora2ProRatio;
-	public final fun getApiValue ()Ljava/lang/String;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lai/wiro/wirokit/WiroSora2ProRatio;
-	public static fun values ()[Lai/wiro/wirokit/WiroSora2ProRatio;
-}
-
-public final class ai/wiro/wirokit/WiroSora2ProRequest : ai/wiro/wirokit/WiroModelRequest {
-	public static final field Companion Lai/wiro/wirokit/WiroSora2ProRequest$Companion;
-	public synthetic fun <init> (Ljava/lang/String;ILjava/util/List;Lai/wiro/wirokit/WiroSora2ProResolution;Lai/wiro/wirokit/WiroSora2ProRatio;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun getInputImages ()Ljava/util/List;
-	public fun getModel ()Lai/wiro/wirokit/WiroModelId;
-	public final fun getPrompt ()Ljava/lang/String;
-	public final fun getRatio ()Lai/wiro/wirokit/WiroSora2ProRatio;
-	public final fun getResolution ()Lai/wiro/wirokit/WiroSora2ProResolution;
-	public final fun getSeconds ()I
-	public fun parameters ()Ljava/util/Map;
-}
-
-public final class ai/wiro/wirokit/WiroSora2ProRequest$Companion {
-	public final fun invoke (Ljava/lang/String;ILjava/util/List;Lai/wiro/wirokit/WiroSora2ProResolution;Lai/wiro/wirokit/WiroSora2ProRatio;)Lai/wiro/wirokit/WiroSora2ProRequest;
-	public static synthetic fun invoke$default (Lai/wiro/wirokit/WiroSora2ProRequest$Companion;Ljava/lang/String;ILjava/util/List;Lai/wiro/wirokit/WiroSora2ProResolution;Lai/wiro/wirokit/WiroSora2ProRatio;ILjava/lang/Object;)Lai/wiro/wirokit/WiroSora2ProRequest;
-}
-
-public final class ai/wiro/wirokit/WiroSora2ProResolution : java/lang/Enum {
-	public static final field R1024P Lai/wiro/wirokit/WiroSora2ProResolution;
-	public static final field R1080P Lai/wiro/wirokit/WiroSora2ProResolution;
-	public static final field R720P Lai/wiro/wirokit/WiroSora2ProResolution;
-	public final fun getApiValue ()Ljava/lang/String;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lai/wiro/wirokit/WiroSora2ProResolution;
-	public static fun values ()[Lai/wiro/wirokit/WiroSora2ProResolution;
 }
 
 public final class ai/wiro/wirokit/WiroSortOrder : java/lang/Enum {

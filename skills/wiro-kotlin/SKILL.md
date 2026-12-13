@@ -71,7 +71,7 @@ when (result) {
 }
 ```
 
-- Typed factories on `Wiro`: `flux2Pro`, `gptImage2`, `nanoBananaPro`, `seedreamV4`, `grokImagineImage` (image), `runwayGen45`, `seedance20`, `klingV3`, `veo31`, `sora2Pro`, `hailuo23Fast`, `grokImagineVideo` (video) and `lyria3` (music). They check inputs and throw `WiroValidationException` before any network call.
+- Typed factories on `Wiro`: `flux2Pro`, `gptImage26Sunburst`, `nanoBananaPro`, `seedreamV4`, `grokImagineImage` (image), `runwayGen45`, `seedance20`, `klingV3`, `veo31`, `hailuo23Fast`, `grokImagineVideo` (video) and `lyria3` (music). They check inputs and throw `WiroValidationException` before any network call.
 - Every other catalog model, speech and LLMs included, runs through `Wiro.model`:
 
 ```kotlin
