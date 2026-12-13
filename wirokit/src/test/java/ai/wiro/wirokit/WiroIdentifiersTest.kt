@@ -46,8 +46,8 @@ class WiroIdentifiersTest {
     @Test
     fun `model id parser trims and rejects malformed slugs`() {
         assertEquals(
-            "openai/gpt-image-2",
-            WiroModelId.parse(" openai/gpt-image-2 ")?.slug,
+            "openai/gpt-image-2-6-sunburst",
+            WiroModelId.parse(" openai/gpt-image-2-6-sunburst ")?.slug,
         )
         assertNull(WiroModelId.parse(""))
         assertNull(WiroModelId.parse("owner"))

@@ -3,9 +3,9 @@ package ai.wiro.wirokit.live
 import ai.wiro.wirokit.Wiro
 import ai.wiro.wirokit.WiroFileInput
 import ai.wiro.wirokit.WiroFlux2ProOutputFormat
-import ai.wiro.wirokit.WiroGptImage2Quality
-import ai.wiro.wirokit.WiroGptImage2Ratio
-import ai.wiro.wirokit.WiroGptImage2Resolution
+import ai.wiro.wirokit.WiroGptImage26SunburstQuality
+import ai.wiro.wirokit.WiroGptImage26SunburstRatio
+import ai.wiro.wirokit.WiroGptImage26SunburstResolution
 import ai.wiro.wirokit.WiroGrokImagineImageResolution
 import ai.wiro.wirokit.WiroGrokImagineVideoRatio
 import ai.wiro.wirokit.WiroGrokImagineVideoResolution
@@ -16,8 +16,6 @@ import ai.wiro.wirokit.WiroRunwayGen45Ratio
 import ai.wiro.wirokit.WiroSeedance20Ratio
 import ai.wiro.wirokit.WiroSeedance20Resolution
 import ai.wiro.wirokit.WiroSeedreamV4Size
-import ai.wiro.wirokit.WiroSora2ProRatio
-import ai.wiro.wirokit.WiroSora2ProResolution
 import ai.wiro.wirokit.WiroVeo31Resolution
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
@@ -67,17 +65,17 @@ class WiroLiveModelsAndroidTest {
     }
 
     @Test
-    fun m02_gptImage2() = liveTest {
+    fun m02_gptImage26Sunburst() = liveTest {
         LiveSupport.createClient().use { client ->
             LiveSupport.assertSuccessfulModel(
                 client = client,
-                label = "gptImage2",
+                label = "gptImage26Sunburst",
                 request =
-                Wiro.gptImage2(
+                Wiro.gptImage26Sunburst(
                     prompt = "simple flat logo mark",
-                    resolution = WiroGptImage2Resolution.R1K,
-                    ratio = WiroGptImage2Ratio.SQUARE,
-                    quality = WiroGptImage2Quality.LOW,
+                    resolution = WiroGptImage26SunburstResolution.R1K,
+                    ratio = WiroGptImage26SunburstRatio.SQUARE,
+                    quality = WiroGptImage26SunburstQuality.LOW,
                     samples = 1,
                 ),
             )
@@ -196,23 +194,6 @@ class WiroLiveModelsAndroidTest {
                     durationSeconds = 4,
                     prompt = "quiet rainy street",
                     resolution = WiroVeo31Resolution.R720P,
-                ),
-            )
-        }
-    }
-
-    @Test
-    fun m10_sora2Pro() = liveTest {
-        LiveSupport.createClient().use { client ->
-            LiveSupport.assertSuccessfulModel(
-                client = client,
-                label = "sora2Pro",
-                request =
-                Wiro.sora2Pro(
-                    prompt = "candle flame close-up",
-                    seconds = 4,
-                    resolution = WiroSora2ProResolution.R720P,
-                    ratio = WiroSora2ProRatio.AUTO,
                 ),
             )
         }

@@ -19,8 +19,8 @@ class WiroDiscoveryParseTest {
             mapOf(
                 "id" to WiroValue.StringValue("42"),
                 "cleanslugowner" to WiroValue.StringValue("openai"),
-                "cleanslugproject" to WiroValue.StringValue("gpt-image-2"),
-                "title" to WiroValue.StringValue("GPT Image 2"),
+                "cleanslugproject" to WiroValue.StringValue("gpt-image-2-6-sunburst"),
+                "title" to WiroValue.StringValue("GPT Image 2.6 Sunburst"),
                 "image" to WiroValue.StringValue("https://cdn.example.com/a.png"),
                 "categories" to
                     WiroValue.ArrayValue(
@@ -49,9 +49,9 @@ class WiroDiscoveryParseTest {
 
         assertEquals("42", model.id)
         assertEquals("openai", model.owner)
-        assertEquals("gpt-image-2", model.slug)
+        assertEquals("gpt-image-2-6-sunburst", model.slug)
         assertEquals(
-            WiroModelId("openai", "gpt-image-2"),
+            WiroModelId("openai", "gpt-image-2-6-sunburst"),
             model.modelId,
         )
         assertEquals(
@@ -140,7 +140,7 @@ class WiroDiscoveryParseTest {
                                     "id" to WiroValue.StringValue("1"),
                                     "slugowner" to WiroValue.StringValue("openai"),
                                     "slugproject" to
-                                        WiroValue.StringValue("gpt-image-2"),
+                                        WiroValue.StringValue("gpt-image-2-6-sunburst"),
                                 ),
                             ),
                         ),
@@ -358,7 +358,7 @@ class WiroDiscoveryClientTest {
                         {
                           "id": "m1",
                           "slugowner": "openai",
-                          "slugproject": "gpt-image-2"
+                          "slugproject": "gpt-image-2-6-sunburst"
                         }
                       ]
                     }
@@ -435,7 +435,7 @@ class WiroDiscoveryClientTest {
 
         val error =
             runCatching {
-                client.getModelSchema(WiroModelId("openai", "gpt-image-2"))
+                client.getModelSchema(WiroModelId("openai", "gpt-image-2-6-sunburst"))
             }.exceptionOrNull()
 
         assertTrue(error is WiroUnknownApiException)

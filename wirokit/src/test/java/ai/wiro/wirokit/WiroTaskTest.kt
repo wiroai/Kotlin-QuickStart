@@ -205,7 +205,7 @@ class WiroTaskClientTest {
         assertThrows(WiroValidationException::class.java) {
             runBlocking {
                 client.runModel(
-                    WiroModelId("openai", "gpt-image-2"),
+                    WiroModelId("openai", "gpt-image-2-6-sunburst"),
                     callbackUrl = "ftp://hooks.example.com/x",
                 )
             }
@@ -213,7 +213,7 @@ class WiroTaskClientTest {
         assertThrows(WiroValidationException::class.java) {
             runBlocking {
                 client.runModel(
-                    WiroModelId("openai", "gpt-image-2"),
+                    WiroModelId("openai", "gpt-image-2-6-sunburst"),
                     callbackUrl = "https://user:pass@hooks.example.com/x",
                 )
             }
@@ -221,7 +221,7 @@ class WiroTaskClientTest {
         assertThrows(WiroValidationException::class.java) {
             runBlocking {
                 client.runModel(
-                    WiroModelId("openai", "gpt-image-2"),
+                    WiroModelId("openai", "gpt-image-2-6-sunburst"),
                     callbackUrl = "https://hooks.example.com/x#frag",
                 )
             }
