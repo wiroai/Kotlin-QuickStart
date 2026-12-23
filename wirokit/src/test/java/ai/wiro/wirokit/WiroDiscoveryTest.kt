@@ -76,6 +76,16 @@ class WiroDiscoveryParseTest {
     }
 
     @Test
+    fun `model reads the discount in percent`() {
+        fun discount(value: WiroValue): Double? = WiroModel.parse(mapOf("discount" to value)).discount
+
+        assertEquals(60.0, discount(WiroValue.NumberValue("60")))
+        assertEquals(100.0, discount(WiroValue.StringValue("100")))
+        assertNull(discount(WiroValue.NullValue))
+        assertNull(WiroModel.parse(emptyMap()).discount)
+    }
+
+    @Test
     fun `schema encodes the dynamicprice array from the Tool Detail response as JSON text`() {
         val tiers =
             WiroValue.fromJsonElement(
@@ -171,6 +181,54 @@ class WiroDiscoveryParseTest {
         assertEquals("futureType", unknown.type)
         assertNotNull(unknown.defaultValue)
         assertTrue(unknown.defaultValue is WiroValue.ObjectValue)
+    }
+
+    @Test
+    fun `parameters read the defaults limits steps and option labels the API sends`() {
+        val select =
+            parameter(
+                """{"id":"resolution","type":"select","defaultvalue":"480P",
+                "options":[{"value":"480P","text":"480P (SD)"}]}""",
+            ) as WiroModelParameter.Select
+        val number =
+            parameter(
+                """{"id":"guidance","type":"float","defaultvalue":"1.0",
+                "minvalue":"0","maxvalue":"5","incrementby":"0.1"}""",
+            ) as WiroModelParameter.Number
+        val empty =
+            parameter(
+                """{"id":"seed","type":"number","defaultvalue":"",
+                "minvalue":"","maxvalue":"","incrementby":""}""",
+            )
+        val text =
+            parameter(
+                """{"id":"prompt","type":"textarea","defaultvalue":"A lake"}""",
+            ) as WiroModelParameter.Text
+        val emptyText =
+            parameter(
+                """{"id":"negative","type":"text","defaultvalue":""}""",
+            ) as WiroModelParameter.Text
+        val unknown =
+            parameter(
+                """{"id":"enhance","type":"checkbox","defaultvalue":"true"}""",
+            ) as WiroModelParameter.Unknown
+
+        assertEquals("480P", select.defaultValue)
+        assertEquals(
+            WiroModelParameterOption("480P (SD)", "480P"),
+            select.options.single(),
+        )
+        assertEquals(
+            WiroModelParameter.Number(number.info, 1.0, 0.0, 5.0, 0.1),
+            number,
+        )
+        assertEquals(
+            WiroModelParameter.Number(empty.info, null, null, null, null),
+            empty,
+        )
+        assertEquals("A lake", text.defaultValue)
+        assertNull(emptyText.defaultValue)
+        assertEquals(WiroValue.StringValue("true"), unknown.defaultValue)
     }
 
     @Test
@@ -545,6 +603,10 @@ private fun schemaFixture(): WiroJson = mapOf(
                 ),
             ),
         ),
+)
+
+private fun parameter(json: String): WiroModelParameter = WiroModelParameter.parse(
+    (WiroValue.fromJsonElement(Json.parseToJsonElement(json)) as WiroValue.ObjectValue).value,
 )
 
 private fun param(

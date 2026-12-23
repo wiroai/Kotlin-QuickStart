@@ -22,7 +22,7 @@ public class WiroModelParameterOption(
 
     public companion object {
         public fun parse(json: WiroJson): WiroModelParameterOption = WiroModelParameterOption(
-            label = WiroJsonReader.string(json, "label") ?: "",
+            label = WiroJsonReader.string(json["text"] ?: json["label"]) ?: "",
             value = WiroJsonReader.string(json, "value") ?: "",
         )
     }
@@ -192,30 +192,31 @@ public sealed class WiroModelParameter {
                         "options",
                         onMalformedJson,
                     ).map(WiroModelParameterOption::parse)
+            val defaultValue = json["defaultvalue"] ?: json["default"]
 
             return when (type.lowercase()) {
                 "select" -> {
                     Select(
                         info = info,
                         options = options,
-                        defaultValue = WiroJsonReader.string(json, "default"),
+                        defaultValue = WiroJsonReader.string(defaultValue)?.ifEmpty { null },
                     )
                 }
 
                 "range", "number", "numeric", "integer", "float" -> {
                     Number(
                         info = info,
-                        defaultValue = WiroJsonReader.double(json, "default"),
-                        minimum = WiroJsonReader.double(json, "min"),
-                        maximum = WiroJsonReader.double(json, "max"),
-                        step = WiroJsonReader.double(json, "step"),
+                        defaultValue = WiroJsonReader.double(defaultValue),
+                        minimum = WiroJsonReader.double(json["minvalue"] ?: json["min"]),
+                        maximum = WiroJsonReader.double(json["maxvalue"] ?: json["max"]),
+                        step = WiroJsonReader.double(json["incrementby"] ?: json["step"]),
                     )
                 }
 
                 "text", "textarea" -> {
                     Text(
                         info = info,
-                        defaultValue = WiroJsonReader.string(json, "default"),
+                        defaultValue = WiroJsonReader.string(defaultValue)?.ifEmpty { null },
                     )
                 }
 
@@ -229,7 +230,7 @@ public sealed class WiroModelParameter {
                     Unknown(
                         info = info,
                         type = type,
-                        defaultValue = json["default"],
+                        defaultValue = defaultValue,
                     )
                 }
             }

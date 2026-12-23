@@ -91,6 +91,24 @@ class WiroTaskParseTest {
     }
 
     @Test
+    fun `task reads what the wallet paid next to the list price`() {
+        fun task(charged: WiroValue): WiroTask = WiroTask.parse(
+            mapOf(
+                "status" to WiroValue.StringValue("task_postprocess_end"),
+                "totalcost" to WiroValue.StringValue("0.4"),
+                "chargedcost" to charged,
+            ),
+        )
+
+        val paid = task(WiroValue.StringValue("0.16"))
+        assertEquals(0.16, paid.chargedCost)
+        assertEquals(0.4, paid.totalCost)
+        assertEquals(0.0, task(WiroValue.StringValue("0")).chargedCost)
+        assertNull(task(WiroValue.NullValue).chargedCost)
+        assertNull(WiroTask.parse(emptyMap()).chargedCost)
+    }
+
+    @Test
     fun `task result classifies success cancel and non zero exit`() {
         val success =
             WiroTask(

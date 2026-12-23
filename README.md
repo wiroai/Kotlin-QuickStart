@@ -218,6 +218,18 @@ client.subscribeStream(
 `subscribeStream` is `suspend` and completes the billable `/Run` **before**
 returning the `Flow`, so collecting (or re-collecting) never repeats the run.
 
+## Prices and charges
+
+- `WiroModel.dynamicPrice` holds the price rows of a model as JSON text, and
+  `approximateCost` is `0` for a model that has them. Both are list prices.
+  `WiroModel.discount` is the percent that comes off (`100` means the run is
+  free).
+- `WiroTask.chargedCost` is what a run cost you in US dollars, and `totalCost`
+  is its list price. The charge is booked a second or two after the run ends,
+  so `chargedCost` is often `null` on the task you get back. Show the outputs
+  first, then read the task again with `client.getTask(token)`. A free, failed
+  or cancelled run has a `chargedCost` of `0`.
+
 ## Uploads
 
 ```kotlin
