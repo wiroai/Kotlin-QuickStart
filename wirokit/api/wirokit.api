@@ -605,14 +605,15 @@ public final class ai/wiro/wirokit/WiroLyria3Request$Companion {
 
 public final class ai/wiro/wirokit/WiroModel {
 	public static final field Companion Lai/wiro/wirokit/WiroModel$Companion;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/net/URI;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lai/wiro/wirokit/WiroModelTaskStats;Ljava/util/Map;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/net/URI;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lai/wiro/wirokit/WiroModelTaskStats;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/net/URI;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;Lai/wiro/wirokit/WiroModelTaskStats;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/net/URI;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;Lai/wiro/wirokit/WiroModelTaskStats;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getApproximateCost ()Ljava/lang/String;
 	public final fun getCategories ()Ljava/util/List;
 	public final fun getComputingTime ()Ljava/lang/String;
 	public final fun getCps ()Ljava/lang/String;
 	public final fun getDescription ()Ljava/lang/String;
+	public final fun getDiscount ()Ljava/lang/Double;
 	public final fun getDynamicPrice ()Ljava/lang/String;
 	public final fun getId ()Ljava/lang/String;
 	public final fun getImageUrl ()Ljava/net/URI;
@@ -1114,9 +1115,10 @@ public final class ai/wiro/wirokit/WiroSortOrder : java/lang/Enum {
 
 public final class ai/wiro/wirokit/WiroTask {
 	public static final field Companion Lai/wiro/wirokit/WiroTask$Companion;
-	public synthetic fun <init> (Lai/wiro/wirokit/WiroTaskId;Lai/wiro/wirokit/WiroTaskToken;Ljava/util/Map;Lai/wiro/wirokit/WiroTaskStatus;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/time/Instant;Ljava/time/Instant;Lkotlin/time/Duration;Ljava/lang/Double;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Lai/wiro/wirokit/WiroTaskId;Lai/wiro/wirokit/WiroTaskToken;Ljava/util/Map;Lai/wiro/wirokit/WiroTaskStatus;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/time/Instant;Ljava/time/Instant;Lkotlin/time/Duration;Ljava/lang/Double;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lai/wiro/wirokit/WiroTaskId;Lai/wiro/wirokit/WiroTaskToken;Ljava/util/Map;Lai/wiro/wirokit/WiroTaskStatus;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/time/Instant;Ljava/time/Instant;Lkotlin/time/Duration;Ljava/lang/Double;Ljava/lang/Double;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lai/wiro/wirokit/WiroTaskId;Lai/wiro/wirokit/WiroTaskToken;Ljava/util/Map;Lai/wiro/wirokit/WiroTaskStatus;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/time/Instant;Ljava/time/Instant;Lkotlin/time/Duration;Ljava/lang/Double;Ljava/lang/Double;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChargedCost ()Ljava/lang/Double;
 	public final fun getDebugOutput ()Ljava/lang/String;
 	public final fun getElapsed-FghU774 ()Lkotlin/time/Duration;
 	public final fun getEndTime ()Ljava/time/Instant;

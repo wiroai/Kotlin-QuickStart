@@ -20,7 +20,21 @@ public class WiroTask(
     public val startTime: Instant? = null,
     public val endTime: Instant? = null,
     public val elapsed: Duration? = null,
+    /**
+     * List price of the run in US dollars, before any discount. A failed or
+     * cancelled run can carry it too, although such a run is free. Read
+     * [chargedCost] for the amount that was paid.
+     */
     public val totalCost: Double? = null,
+    /**
+     * Amount the wallet paid for the run, in US dollars.
+     *
+     * `null` while the charge is not booked yet. That takes a second or two
+     * after the run ends, so the task returned by `subscribe` or
+     * `waitForTask` often has no amount: read the task again with `getTask`.
+     * `0.0` means the run was free, failed or was cancelled.
+     */
+    public val chargedCost: Double? = null,
     outputs: List<WiroTaskOutput> = emptyList(),
     public val modelDescription: String? = null,
     public val modelOwner: String? = null,
@@ -55,6 +69,7 @@ public class WiroTask(
         endTime == other.endTime &&
         elapsed == other.elapsed &&
         totalCost == other.totalCost &&
+        chargedCost == other.chargedCost &&
         outputs == other.outputs &&
         modelDescription == other.modelDescription &&
         modelOwner == other.modelOwner &&
@@ -73,6 +88,7 @@ public class WiroTask(
         result = 31 * result + (endTime?.hashCode() ?: 0)
         result = 31 * result + (elapsed?.hashCode() ?: 0)
         result = 31 * result + (totalCost?.hashCode() ?: 0)
+        result = 31 * result + (chargedCost?.hashCode() ?: 0)
         result = 31 * result + outputs.hashCode()
         result = 31 * result + (modelDescription?.hashCode() ?: 0)
         result = 31 * result + (modelOwner?.hashCode() ?: 0)
@@ -122,6 +138,7 @@ public class WiroTask(
                 endTime = WiroJsonReader.date(json, "endtime"),
                 elapsed = durationFromSeconds(json["elapsedseconds"]),
                 totalCost = WiroJsonReader.double(json, "totalcost"),
+                chargedCost = WiroJsonReader.double(json, "chargedcost"),
                 outputs = outputs,
                 modelDescription =
                 WiroJsonReader.string(

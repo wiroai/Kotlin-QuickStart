@@ -54,14 +54,30 @@ public class WiroModel(
     tags: List<String> = emptyList(),
     samples: List<String> = emptyList(),
     public val computingTime: String? = null,
+    /**
+     * Approximate cost of a run in US dollars. This is a list price:
+     * [discount] comes off it. It is `0` for a model that has price rows, so
+     * read [dynamicPrice] there.
+     */
     public val approximateCost: String? = null,
     /**
      * JSON text of the model's pricing tiers, such as
      * `[{"inputs":{},"price":0.09,"priceMethod":"per-run"}]`. Read from the
      * `dynamicprice` field of both `Tool/List` and `Tool/Detail` responses.
+     * The prices are list prices: [discount] comes off them.
      */
     public val dynamicPrice: String? = null,
+    /** List price per second of run time. [discount] comes off it. */
     public val cps: String? = null,
+    /**
+     * Discount in percent that comes off every price of this model, or `null`
+     * when there is none.
+     *
+     * `60.0` means a run costs 40 percent of its list price, and `100.0` means
+     * it is free. It is the public promotion, or the discount of the account
+     * whose credentials made the request when that one is higher.
+     */
+    public val discount: Double? = null,
     public val taskStats: WiroModelTaskStats? = null,
     raw: WiroJson,
 ) {
@@ -92,6 +108,7 @@ public class WiroModel(
         approximateCost == other.approximateCost &&
         dynamicPrice == other.dynamicPrice &&
         cps == other.cps &&
+        discount == other.discount &&
         taskStats == other.taskStats &&
         raw == other.raw
 
@@ -110,6 +127,7 @@ public class WiroModel(
         result = 31 * result + (approximateCost?.hashCode() ?: 0)
         result = 31 * result + (dynamicPrice?.hashCode() ?: 0)
         result = 31 * result + (cps?.hashCode() ?: 0)
+        result = 31 * result + (discount?.hashCode() ?: 0)
         result = 31 * result + (taskStats?.hashCode() ?: 0)
         result = 31 * result + raw.hashCode()
         return result
@@ -157,6 +175,7 @@ public class WiroModel(
                 ),
                 dynamicPrice = WiroJsonReader.jsonText(json["dynamicprice"]),
                 cps = WiroJsonReader.string(json, "cps"),
+                discount = WiroJsonReader.double(json, "discount"),
                 taskStats = taskStatsJson?.let(WiroModelTaskStats::parse),
                 raw = json,
             )
